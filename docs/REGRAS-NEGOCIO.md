@@ -19,8 +19,8 @@ As regras devem ser validadas pela área normativa e pela equipe de TI antes da 
 
 ### RN01 — Autenticação e identificação
 
-1. O usuário deve selecionar o perfil de acesso antes de iniciar a autenticação.
-2. A versão de produção deve usar a identidade autenticada pelo Login Único gov.br.
+1. O usuário deve iniciar o acesso pelo Login Único gov.br, sem uma tela inicial de seleção de perfil.
+2. A versão de produção deve usar a identidade autenticada pelo Login Único gov.br e consultar a autorização institucional retornada pela integração com o S2ID.
 3. A sessão deve vincular usuário, CPF mascarado ou identificador técnico equivalente, órgão, município ou unidade administrativa autorizada.
 4. O sistema deve registrar data, hora, transação e resultado da autenticação.
 
@@ -62,7 +62,7 @@ As regras devem ser validadas pela área normativa e pela equipe de TI antes da 
 
 ### RN07 — Validação e avanço do Wizard
 
-1. A etapa de identificação exige município, responsável pelo cadastro e ato formal de designação.
+1. A etapa de identificação exige município, nome do responsável identificado pelo gov.br, função/cargo do responsável e ato formal de designação.
 2. A etapa de comprovação exige arquivo selecionado.
 3. A etapa 2 não deve cobrar o atesto. A etapa 3, de manifestação, exige atesto somente quando RN06 for aplicável.
 4. Ao tentar avançar sem cumprir requisito, o sistema deve manter os dados já preenchidos; na manifestação obrigatória, o botão de avanço deve permanecer desabilitado até o checkbox ser marcado.

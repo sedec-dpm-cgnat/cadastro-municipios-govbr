@@ -12,12 +12,13 @@ O protótipo é uma aplicação web estática, sem persistência real, autentica
 
 | Caminho | Responsabilidade |
 |---|---|
-| [`index.html`](../index.html) | Estrutura semântica da página, áreas públicas, perfis de acesso, Wizard municipal, regras e modal de feedback. |
+| [`index.html`](../index.html) | Estrutura semântica da página, áreas públicas, entrada gov.br, Wizard municipal, regras e modal de feedback. |
 | [`styles.css`](../styles.css) | Identidade visual, responsividade, estados do Wizard, mensagens, mapa, cards e ajustes sobre o Design System Gov.br. |
 | [`app.js`](../app.js) | Comportamento da aplicação: navegação, perfis simulados, validações, uploads demonstrativos, Wizard, mapa Leaflet e filtros. |
 | [`data/indicados-2095.js`](../data/indicados-2095.js) | Conjunto demonstrativo dos códigos IBGE da lista vigente de municípios indicados. |
 | [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) | Publicação automática do pacote público no GitHub Pages a cada atualização da branch `main`. |
 | [`docs/REGRAS-NEGOCIO.md`](REGRAS-NEGOCIO.md) | Regras funcionais, transições, obrigações, transparência, auditoria e parâmetros que exigem decisão institucional. |
+| [`docs/ALINHAMENTO-HISTORIAS-USUARIO.md`](ALINHAMENTO-HISTORIAS-USUARIO.md) | Mapeamento das decisões de HU001, HU002 e HU005 para a interface e o fluxo demonstrado. |
 | [`docs/ESPECIFICACAO-GOVBR-TI.md`](ESPECIFICACAO-GOVBR-TI.md) | Requisitos Gov.br, matriz de acesso, segurança, LGPD e recomendações para a equipe de TI. |
 | [`docs/ARQUITETURA-GOVBR.md`](ARQUITETURA-GOVBR.md) | Proposta de arquitetura, camadas, integrações e componentes técnicos. |
 | [`docs/MODELO-DADOS-GOVBR.md`](MODELO-DADOS-GOVBR.md) | Modelo de dados e API proposta para a implementação institucional. |
@@ -42,7 +43,7 @@ O estado do protótipo é mantido pela variável `currentWizardStep`:
 
 | Etapa | Conteúdo | Regra de avanço |
 |---|---|---|
-| 1. Identificação | Município, responsável e ato formal de designação | Responsável informado e ato anexado. |
+| 1. Identificação | Município, nome do responsável, função/cargo e ato formal de designação | Nome identificado pelo gov.br, função informada e ato anexado. |
 | 2. Comprovação | Inventário, relação georreferenciada ou documento de comprovação | Arquivo de comprovação anexado. |
 | 3. Manifestação | Atesto condicional da indicação técnica | Exigido somente se o código IBGE estiver em `indicatedCodes`. Para município não indicado, a manifestação não é cobrada. |
 | 4. Revisão e efetivação | Resumo, checklist e confirmação demonstrativa | Todas as validações anteriores atendidas. |
@@ -67,9 +68,9 @@ Na implementação, o painel deve ser retornado pela API somente quando o usuár
 
 ## 5. Perfis e autenticação simulada
 
-`profiles` contém os quatro perfis demonstrados: Município, Estado, União e Controle e fiscalização. A função `setupProfiles()` atualiza o escopo, as permissões e o painel exibido.
+`profiles` contém os quatro perfis demonstrados: Município, Estado, União e Controle e fiscalização. A função `setupProfiles()` não apresenta uma tela de escolha: o Login Único é acionado diretamente e o protótipo usa o perfil municipal por padrão. Para testar os painéis institucionais, a equipe pode abrir a página com `?perfil=estadual`, `?perfil=federal` ou `?perfil=controle`; na produção, o perfil deve vir exclusivamente da autorização retornada pelo S2ID.
 
-Na produção, o botão `Continuar com gov.br` deverá ser substituído pelo fluxo oficial de autenticação e retorno ao serviço. A autenticação identifica a pessoa; a autorização deverá ser realizada no back-end por perfil, transação e escopo territorial. O front-end nunca deve ser a única barreira de segurança.
+Na produção, o botão `Entrar com gov.br` deverá ser conectado ao fluxo oficial de autenticação e retorno ao serviço. A autenticação identifica a pessoa; a integração com o S2ID e o back-end determinam perfil, transação e escopo territorial. O front-end nunca deve ser a única barreira de segurança.
 
 ## 6. Uploads demonstrativos
 

@@ -8,7 +8,7 @@ Esta pasta não altera nem substitui o protótipo apresentado anteriormente em `
 
 ## O que é este projeto?
 
-É uma proposta de experiência digital para o Cadastro Nacional de Municípios com Áreas Suscetíveis à Ocorrência de Deslizamentos de Grande Impacto, Inundações Bruscas ou Processos Geológicos ou Hidrológicos Correlatos. A página permite navegar pela consulta pública, visualizar a distinção entre municípios indicados e cadastrados, selecionar perfis de acesso e simular a jornada municipal de identificação, comprovação, manifestação, revisão, efetivação automática e acompanhamento dos documentos obrigatórios.
+É uma proposta de experiência digital para o Cadastro Nacional de Municípios com Áreas Suscetíveis à Ocorrência de Deslizamentos de Grande Impacto, Inundações Bruscas ou Processos Geológicos ou Hidrológicos Correlatos. A página permite navegar pela consulta pública, visualizar a distinção entre municípios indicados e cadastrados e simular, após a entrada gov.br, a jornada municipal de identificação, comprovação, manifestação, revisão, efetivação automática e acompanhamento dos documentos obrigatórios.
 
 O projeto foi organizado para apoiar três finalidades:
 
@@ -37,19 +37,22 @@ Abra `http://127.0.0.1:4174`.
 ## O que esta versão demonstra
 
 - cabeçalho institucional, breadcrumb, botões, cards, mensagens, tags e rodapé alinhados ao Design System Gov.br;
-- seleção de perfil antes do botão de autenticação gov.br;
+- entrada direta pelo Login Único gov.br, com perfil e escopo identificados automaticamente pelo S2ID;
 - painel público sem autenticação, com mapa Leaflet, poligonais IBGE, filtros e downloads;
 - distinção cartográfica entre indicados, cadastrados e demais municípios;
-- área municipal com Wizard iniciado pela identificação do responsável, upload do ato formal de designação, atesto condicional e preparação da jornada pós-inscrição;
+- área municipal com Wizard iniciado pela identificação do responsável, nome preenchido pela identidade autenticada, função/cargo separado, upload do ato formal de designação, atesto condicional e preparação da jornada pós-inscrição;
 - tela de confirmação após a efetivação, com protocolo demonstrativo e aviso de e-mail de confirmação para a conta cadastrada;
 - painel pós-cadastro com as sete obrigações do art. 5º, upload de documentos comprobatórios, situação, observações e resumo do cadastro;
 - reinício da simulação para demonstrar novamente o cadastro desde a primeira etapa;
 - visões de estado, União e controle com permissões de somente leitura no protótipo;
 - documentação de acesso, arquitetura, API, segurança, LGPD e modelo de dados para implementação institucional.
 
+Para demonstrar os painéis institucionais sem criar uma tela de seleção de perfil, a demonstração usa o perfil municipal por padrão. A equipe pode abrir diretamente uma visão autorizada com `?perfil=estadual`, `?perfil=federal` ou `?perfil=controle`; isso é apenas um atalho de protótipo e não substitui a autorização do S2ID.
+
 ## Documentação para TI
 
 - [Documentação do código do aplicativo](docs/DOCUMENTACAO-CODIGO.md)
+- [Alinhamento das histórias de usuário HU001, HU002 e HU005](docs/ALINHAMENTO-HISTORIAS-USUARIO.md)
 - [Especificação Gov.br e matriz de acesso](docs/ESPECIFICACAO-GOVBR-TI.md)
 - [Arquitetura e componentes técnicos](docs/ARQUITETURA-GOVBR.md)
 - [Modelo de dados e API proposta](docs/MODELO-DADOS-GOVBR.md)

@@ -25,7 +25,7 @@ O protótipo aplica a versão 3.7.0 do [Padrão Digital Gov.br](https://www.gov.
 |---|---|---|
 | Identificação institucional | Header, Footer | gov.br, MIDR/SEDEC/DPM, links institucionais |
 | Localização | Breadcrumb | Página inicial, transparência, cadastro, documentos |
-| Entrada no serviço | Sign-in, Button, Radio | Escolha do perfil antes da autenticação |
+| Entrada no serviço | Sign-in, Button | Entrada direta pelo gov.br; perfil e escopo retornados pelo S2ID |
 | Formulário | Input, Select, Checkbox, Message | Identificação, manifestação e validações |
 | Cadastro em etapas | Wizard/Step | Identificação, comprovação, manifestação e revisão |
 | Documentos | Upload, List, Loading, Message | Pacote inicial e sete campos pós-inscrição |

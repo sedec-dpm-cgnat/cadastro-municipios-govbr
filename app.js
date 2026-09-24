@@ -3,7 +3,7 @@ const geometryBase = 'https://servicodados.ibge.gov.br/api/v3/malhas';
 const indicatedCodes = window.CNM_INDICATED_CODES instanceof Set ? window.CNM_INDICATED_CODES : new Set();
 const registeredCodes = new Set(['4314902', '3304557', '3550308', '2611606', '1302603']);
 const inProgressCodes = new Set(['3550704']);
-let selectedProfile = null;
+let selectedProfile = 'municipal';
 let nationalMap = null;
 let municipalLayer = null;
 let stateLayer = null;
@@ -26,7 +26,7 @@ const obligationDefinitions = [
 const profiles = {
   municipal: {
     title: 'Município',
-    scope: 'Município selecionado pelo usuário e processos vinculados ao seu código IBGE.',
+    scope: 'Município vinculado à identidade autorizada e processos do respectivo código IBGE.',
     copy: 'Inscrição, manifestação, upload da comprovação e acompanhamento das obrigações.',
     permissions: ['Iniciar e editar o cadastro municipal', 'Enviar a comprovação da área de risco', 'Manifestar concordância quando o município for indicado', 'Acompanhar o cadastro e os documentos próprios'],
     workspace: 'municipal'
@@ -74,7 +74,8 @@ function closeModal() { $('#demo-modal').hidden = true; }
 
 function wizardRequirements(step = currentWizardStep) {
   const requirements = [];
-  if (!$('#municipal-responsible').value.trim()) requirements.push('informe o responsável pelo cadastro');
+  if (!$('#municipal-responsible-name').value.trim()) requirements.push('aguarde a identificação do usuário autenticado');
+  if (!$('#municipal-responsible-role').value.trim()) requirements.push('informe a função/cargo do responsável pelo cadastro');
   if (step >= 1 && !$('#formal-act-file').files.length) requirements.push('anexe o ato formal de designação do representante');
   if (step >= 2 && !$('#risk-file').files.length) requirements.push('anexe o arquivo de comprovação da área de risco');
   if (step >= 3 && indicatedCodes.has(demoMunicipalityCode) && !$('#attestation').checked) requirements.push('marque o atesto de concordância com a indicação técnica');
@@ -103,7 +104,10 @@ function updateReviewSummary() {
   $('#manifestation-file-name').textContent = fileLabel;
   $('#review-formal-act').innerHTML = `<span aria-hidden="true">${formalFiles.length ? '✓' : '!'}</span> ${formalFiles.length ? 'Ato formal de designação anexado' : 'Ato formal de designação pendente'}`;
   $('#review-file').innerHTML = `<span aria-hidden="true">${files.length ? '✓' : '!'}</span> ${files.length ? 'Arquivo de comprovação anexado' : 'Arquivo de comprovação pendente'}`;
-  $('#review-responsible').innerHTML = `<span aria-hidden="true">${$('#municipal-responsible').value.trim() ? '✓' : '!'}</span> ${$('#municipal-responsible').value.trim() ? 'Responsável pelo cadastro informado' : 'Responsável pelo cadastro pendente'}`;
+  const responsibleName = $('#municipal-responsible-name').value.trim();
+  const responsibleRole = $('#municipal-responsible-role').value.trim();
+  $('#review-responsible').innerHTML = `<span aria-hidden="true">${responsibleName ? '✓' : '!'}</span> ${responsibleName ? 'Nome do responsável identificado pelo gov.br' : 'Nome do responsável pendente'}`;
+  $('#review-role').innerHTML = `<span aria-hidden="true">${responsibleRole ? '✓' : '!'}</span> ${responsibleRole ? 'Função/cargo do responsável informado' : 'Função/cargo do responsável pendente'}`;
   const attestationRequired = indicatedCodes.has(demoMunicipalityCode);
   $('#review-attestation').hidden = !attestationRequired;
   if (attestationRequired) $('#review-attestation').innerHTML = `<span aria-hidden="true">${$('#attestation').checked ? '✓' : '!'}</span> ${$('#attestation').checked ? 'Manifestação prévia registrada' : 'Manifestação prévia pendente'}`;
@@ -204,7 +208,8 @@ function resetMunicipalWizard() {
   $('#obligations-workspace').hidden = true;
   $('#municipal-workspace-title').textContent = 'Cadastro inicial em quatro etapas';
   $('#municipal-workspace-copy').textContent = 'Fluxo desenhado com o componente Wizard do Design System. Avance somente quando os requisitos da etapa estiverem atendidos.';
-  $('#municipal-responsible').value = '';
+  $('#municipal-responsible-name').value = 'Usuário autenticado (simulação)';
+  $('#municipal-responsible-role').value = '';
   $('#formal-act-file').value = '';
   $('#risk-file').value = '';
   $('#formal-act-file-list').textContent = '';
@@ -245,7 +250,7 @@ function setupMunicipalWizard() {
   $('#back-confirmation').addEventListener('click', () => { $('#obligations-workspace').hidden = true; $('#submission-confirmation').hidden = false; $('#wizard-status').textContent = 'Cadastro efetivado'; $('#submission-confirmation').focus(); });
   $('#back-public-after-obligations').addEventListener('click', () => { $('#workspace').hidden = true; scrollToSection('transparencia'); });
   $('#save-obligations-demo').addEventListener('click', () => openModal('Atualização salva', 'A simulação atualizou somente a interface. Na versão integrada, cada documento, situação e observação será versionado com data, usuário, hash e trilha de auditoria.'));
-  $('#municipal-responsible').addEventListener('input', () => { updateWizardValidation(false); updateReviewSummary(); });
+  $('#municipal-responsible-role').addEventListener('input', () => { updateWizardValidation(false); updateReviewSummary(); });
   $('#attestation').addEventListener('change', () => { updateWizardValidation(false); updateManifestationAction(); });
   updateManifestationAction();
   setWizardStep(1);
@@ -271,18 +276,12 @@ function setupShell() {
 }
 
 function setupProfiles() {
-  $$('input[name="profile"]').forEach(input => input.addEventListener('change', () => {
-    selectedProfile = input.value;
-    const profile = profiles[selectedProfile];
-    $('#selected-profile-title').textContent = profile.title;
-    $('#selected-profile-copy').textContent = profile.copy;
-    $('#govbr-login').disabled = false;
-  }));
+  const requestedProfile = new URLSearchParams(window.location.search).get('perfil');
+  if (requestedProfile && profiles[requestedProfile]) selectedProfile = requestedProfile;
   $('#govbr-login').addEventListener('click', () => {
-    if (!selectedProfile) return;
     const profile = profiles[selectedProfile];
     $('#workspace').hidden = false;
-    $('#workspace-role').textContent = `Perfil selecionado: ${profile.title}`;
+    $('#workspace-role').textContent = `Perfil identificado pelo S2ID: ${profile.title}`;
     $('#workspace-scope').textContent = profile.scope;
     $('#workspace-title').textContent = `Área de trabalho · ${profile.title}`;
     $('#workspace-copy').textContent = profile.copy;
@@ -293,14 +292,15 @@ function setupProfiles() {
     $('#readonly-copy').textContent = profile.copy;
     if (profile.workspace === 'municipal') setWizardStep(1);
     $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    openModal('Autenticação simulada', 'Na implementação, esta etapa redirecionará o usuário ao Login Único gov.br e retornará ao sistema com a identidade autenticada. O protótipo abriu a área de trabalho correspondente ao perfil escolhido.');
+    $('#municipal-responsible-name').value = 'Usuário autenticado (simulação)';
+    openModal('Identidade gov.br reconhecida', `Na implementação, o Login Único gov.br retornará a identidade e o S2ID aplicará o perfil ${profile.title} com o escopo autorizado. Esta demonstração abriu a área de trabalho correspondente à identidade simulada.`);
   });
   $('#back-public').addEventListener('click', () => { $('#workspace').hidden = true; scrollToSection('transparencia'); });
   $('#save-demo').addEventListener('click', () => openModal('Rascunho salvo', 'O protótipo não envia dados. Na versão integrada, o rascunho será persistido com usuário, município, versão do arquivo e trilha de auditoria.'));
   $('#submit-demo').addEventListener('click', () => {
     const result = updateWizardValidation(true, 4);
     if (!result.valid) {
-      const firstStep = !$('#municipal-responsible').value.trim() || !$('#formal-act-file').files.length ? 1 : !$('#risk-file').files.length ? 2 : 3;
+      const firstStep = !$('#municipal-responsible-name').value.trim() || !$('#municipal-responsible-role').value.trim() || !$('#formal-act-file').files.length ? 1 : !$('#risk-file').files.length ? 2 : 3;
       setWizardStep(firstStep);
       updateWizardValidation(true, firstStep);
       return;

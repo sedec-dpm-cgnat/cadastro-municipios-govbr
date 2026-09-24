@@ -78,18 +78,23 @@
         </section>
 
         <section class="access-section" id="acesso" aria-labelledby="access-title">
-          <div class="section-heading"><div><span class="eyebrow">ACESSO AO SISTEMA</span><h2 id="access-title">Escolha o perfil de acesso</h2><p>O perfil define o escopo de dados e as transações disponíveis depois da autenticação.</p></div><span class="br-tag info-tag">Login gov.br</span></div>
+          <div class="section-heading"><div><span class="eyebrow">ACESSO AO SISTEMA</span><h2 id="access-title">Entre com sua identidade gov.br</h2><p>Depois da autenticação, o S2ID identifica o perfil e apresenta somente as funcionalidades autorizadas para aquele usuário.</p></div><span class="br-tag info-tag">Login Único gov.br</span></div>
           <div class="access-layout">
-            <div class="profile-grid" role="radiogroup" aria-label="Perfis de acesso">
-              <label class="profile-option br-card"><input type="radio" name="profile" value="municipal" /><span class="profile-symbol" aria-hidden="true">⌂</span><span><strong>Município</strong><small>Inscrição, manifestação, documentos e obrigações.</small></span></label>
-              <label class="profile-option br-card"><input type="radio" name="profile" value="estadual" /><span class="profile-symbol" aria-hidden="true">◈</span><span><strong>Estado</strong><small>Acompanhamento regional e apoio aos municípios.</small></span></label>
-              <label class="profile-option br-card"><input type="radio" name="profile" value="federal" /><span class="profile-symbol" aria-hidden="true">✦</span><span><strong>União</strong><small>Gestão nacional, efetivação e administração do cadastro.</small></span></label>
-              <label class="profile-option br-card"><input type="radio" name="profile" value="controle" /><span class="profile-symbol" aria-hidden="true">◌</span><span><strong>Controle e fiscalização</strong><small>Consulta, auditoria e exportação de dados públicos.</small></span></label>
+            <div class="br-card identity-flow-card">
+              <span class="eyebrow">FLUXO INTEGRADO</span>
+              <h3>Uma entrada. Escopos diferentes.</h3>
+              <p>O usuário não escolhe o perfil nesta tela. Na implementação, a identidade autenticada pelo Login Único gov.br será relacionada ao cadastro institucional do S2ID e o sistema carregará automaticamente o escopo autorizado.</p>
+              <div class="identity-roles" aria-label="Perfis reconhecidos pelo sistema">
+                <span><strong>Município</strong><small>Inscrição e obrigações</small></span>
+                <span><strong>Estado</strong><small>Visão regional</small></span>
+                <span><strong>União</strong><small>Gestão nacional</small></span>
+                <span><strong>Controle</strong><small>Consulta e auditoria</small></span>
+              </div>
             </div>
             <div class="access-continue br-card" aria-live="polite">
-              <span class="eyebrow">PRÓXIMA ETAPA</span><h3 id="selected-profile-title">Selecione um perfil</h3><p id="selected-profile-copy">A autenticação será liberada após a escolha do perfil e direcionará o usuário ao escopo correspondente.</p>
-              <button class="br-button primary" type="button" id="govbr-login" disabled>Continuar com gov.br <span aria-hidden="true">→</span></button>
-              <p class="security-note"><span aria-hidden="true">🔒</span> Na implementação, a autenticação deverá usar o Login Único gov.br em HTTPS, com autorização e perfis separados.</p>
+              <span class="eyebrow">IDENTIDADE E AUTORIZAÇÃO</span><h3 id="selected-profile-title">Login Único gov.br</h3><p id="selected-profile-copy">A autenticação será validada pelo gov.br e retornará ao serviço com o perfil e o escopo territorial identificados pelo S2ID.</p>
+              <button class="br-button primary" type="button" id="govbr-login">Entrar com gov.br <span aria-hidden="true">→</span></button>
+              <p class="security-note"><span aria-hidden="true">🔒</span> Demonstração: nenhum dado real é enviado. Na versão integrada, o retorno deverá usar HTTPS, sessão segura, autorização por escopo e trilha de auditoria.</p>
             </div>
           </div>
         </section>
@@ -107,7 +112,7 @@
         </section>
 
         <section class="workspace-section" id="workspace" hidden aria-labelledby="workspace-title">
-          <div class="section-heading"><div><span class="eyebrow">ÁREA RESTRITA · PROTÓTIPO</span><h2 id="workspace-title">Área de trabalho</h2><p id="workspace-copy">Escopo carregado de acordo com o perfil selecionado.</p></div><div class="workspace-header-actions"><button class="br-button secondary small" type="button" id="reset-demo">Reiniciar simulação</button><button class="br-button secondary small" type="button" id="back-public">Voltar à consulta pública</button></div></div>
+          <div class="section-heading"><div><span class="eyebrow">ÁREA RESTRITA · PROTÓTIPO</span><h2 id="workspace-title">Área de trabalho</h2><p id="workspace-copy">Escopo carregado de acordo com a identidade autenticada e a autorização retornada pelo S2ID.</p></div><div class="workspace-header-actions"><button class="br-button secondary small" type="button" id="reset-demo">Reiniciar simulação</button><button class="br-button secondary small" type="button" id="back-public">Voltar à consulta pública</button></div></div>
           <div class="br-message success workspace-message" role="status"><div class="message-icon" aria-hidden="true">✓</div><div><strong id="workspace-role">Perfil autenticado</strong><p id="workspace-scope">As permissões são aplicadas por perfil, transação e escopo territorial.</p></div></div>
           <div class="workspace-grid"><article class="br-card permissions-card"><span class="eyebrow">PERMISSÕES DO PERFIL</span><h3>O que este usuário pode fazer</h3><ul id="permission-list"></ul></article><article class="br-card audit-card"><span class="eyebrow">RASTREABILIDADE</span><h3>Segurança por desenho</h3><div class="audit-row"><span>Identidade</span><strong>gov.br</strong></div><div class="audit-row"><span>Autorização</span><strong>RBAC + escopo</strong></div><div class="audit-row"><span>Auditoria</span><strong>Eventos imutáveis</strong></div><div class="audit-row"><span>Dados públicos</span><strong>API + exportação</strong></div></article></div>
           <div class="municipal-workspace br-card" id="municipal-workspace" hidden>
@@ -115,7 +120,7 @@
             <div id="municipal-wizard">
             <ol class="br-step wizard-steps" aria-label="Etapas do cadastro"><li data-wizard-indicator="1" class="step-current"><span>1</span><strong>Identificação</strong><small>Em andamento</small></li><li data-wizard-indicator="2"><span>2</span><strong>Comprovação</strong><small>Pendente</small></li><li data-wizard-indicator="3"><span>3</span><strong>Manifestação</strong><small>Pendente</small></li><li data-wizard-indicator="4"><span>4</span><strong>Confirmação e efetivação</strong><small>Pendente</small></li></ol>
 
-            <div class="form-grid"><div class="br-input"><label for="municipality">Município</label><input id="municipality" value="São Sebastião / SP · IBGE 3550704" readonly /></div><div class="br-input"><label for="municipal-responsible">Responsável pelo cadastro</label><input id="municipal-responsible" value="" placeholder="Nome e função" required /></div></div>
+            <div class="form-grid"><div class="br-input"><label for="municipality">Município</label><input id="municipality" value="São Sebastião / SP · IBGE 3550704" readonly /></div><div class="br-input"><label for="municipal-responsible-name">Nome do responsável</label><input id="municipal-responsible-name" value="Usuário autenticado (simulação)" readonly required /><small class="field-hint">Preenchido pela identidade gov.br/S2ID.</small></div><div class="br-input"><label for="municipal-responsible-role">Função/cargo</label><input id="municipal-responsible-role" value="" placeholder="Informe a função ou cargo" required /><small class="field-hint">Informado pelo novo responsável e versionado no cadastro.</small></div></div>
 
             <div class="wizard-panel" data-wizard-panel="1">
               <div class="br-message info compact-message"><div class="message-icon" aria-hidden="true">i</div><div><strong>Identifique o representante do município</strong><p>Envie o ato formal que designa a pessoa responsável por representar o município e gerir as informações do Cadastro Nacional. Pode ser portaria, decreto, resolução, ofício ou documento equivalente expedido pela autoridade competente.</p></div></div>
@@ -139,7 +144,7 @@
 
             <div class="wizard-panel" data-wizard-panel="4" hidden>
               <div class="workspace-card-head"><div><span class="eyebrow">CONFIRMAÇÃO FINAL</span><h3>Confirme e efetive o cadastro</h3><p>Ao confirmar, o cadastro será efetivado automaticamente e receberá um protocolo.</p></div><span class="br-tag info-tag">Pronto para efetivação</span></div>
-              <div class="review-checklist"><p id="review-responsible"><span aria-hidden="true">✓</span> Responsável pelo cadastro informado</p><p id="review-formal-act"><span aria-hidden="true">✓</span> Ato formal de designação anexado</p><p id="review-file"><span aria-hidden="true">✓</span> Arquivo de comprovação anexado</p><p id="review-attestation"><span aria-hidden="true">✓</span> Manifestação prévia registrada</p></div>
+              <div class="review-checklist"><p id="review-responsible"><span aria-hidden="true">✓</span> Nome do responsável identificado pelo gov.br</p><p id="review-role"><span aria-hidden="true">✓</span> Função/cargo do responsável informado</p><p id="review-formal-act"><span aria-hidden="true">✓</span> Ato formal de designação anexado</p><p id="review-file"><span aria-hidden="true">✓</span> Arquivo de comprovação anexado</p><p id="review-attestation"><span aria-hidden="true">✓</span> Manifestação prévia registrada</p></div>
               <div class="br-message success compact-message"><div class="message-icon" aria-hidden="true">✓</div><div><strong>Efetivação automática</strong><p>Depois da confirmação, o município será incluído automaticamente no Cadastro Nacional e poderá acessar os documentos e obrigações pós-cadastro.</p></div></div>
               <div class="workspace-actions"><button class="br-button secondary" type="button" id="previous-review">← Voltar</button><button class="br-button primary" type="button" id="submit-demo">Confirmar e efetivar cadastro <span aria-hidden="true">→</span></button></div>
             </div>
