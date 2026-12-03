@@ -147,6 +147,7 @@ h1 { max-width: 720px; margin-bottom: 23px; font-size: clamp(42px, 6vw, 74px); l
 .phase-steps li::before { position: absolute; top: 0; left: 0; color: var(--blue); content: counter(phase, decimal-leading-zero); font-size: 12px; font-weight: 900; }
 .phase-steps strong { display: block; margin-bottom: 4px; color: var(--navy); font-size: 15px; }.phase-steps p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }.phase-steps a, .phase-action { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
 .phase-action { display: inline-flex; margin-top: 22px; color: #fff !important; text-decoration: none; }
+.phase-complete-note { display: grid; gap: 3px; margin: 18px 0 0; padding: 13px 15px; color: #445572; background: #f3f7fc; border-left: 4px solid var(--blue); border-radius: 8px; font-size: 13px; line-height: 1.45; }.phase-complete-note strong { color: var(--navy); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
 .phase-intro { margin: 0 0 17px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .document-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .document-list li { display: grid; grid-template-columns: 29px 1fr; gap: 10px; align-items: start; }
@@ -235,7 +236,7 @@ h1 { max-width: 720px; margin-bottom: 23px; font-size: clamp(42px, 6vw, 74px); l
   .section-dark { break-before: page; }
   .section-muted { break-before: page; }
   .importance-note { break-inside: avoid; }
-  .registration-phase, .clarify-note, .obligation-panel { break-inside: avoid; }
+  .registration-phase, .phase-complete-note, .clarify-note, .obligation-panel { break-inside: avoid; }
   .union-support-section { break-before: page; }
   .union-table-wrap { box-shadow: none; }
   .union-support-table { min-width: 0; font-size: 8.5pt; }
