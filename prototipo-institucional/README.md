@@ -11,8 +11,17 @@ sistema de produção.
 ## Destinos oficiais usados no protótipo
 
 - Consulta pública: https://cadastro-municipios.mdr.gov.br/consulta-publica
+- Portal de Serviços para cadastro/recadastro: https://servicos.mdr.gov.br
 - Página institucional: https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/cadastro-nacional-de-municipios
-- Atendimento DPM: dpm@mdr.gov.br
+- Atendimento DPM: dpm@mdr.gov.br · +55 (61) 2134-4416
+
+## Atualizações desta versão
+
+- diferenciação explícita entre Indicação da União e inscrição voluntária no Cadastro;
+- orientação de recadastro para registros que não foram importados da plataforma anterior;
+- janela de atendimento com e-mail e telefone clicáveis;
+- fluxo principal direcionado ao Portal de Serviços do MIDR;
+- consulta pública mantida como destino de transparência.
 
 ## Limites de homologação
 
