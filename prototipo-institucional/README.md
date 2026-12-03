@@ -17,6 +17,7 @@ sistema de produção.
 
 ## Atualizações desta versão
 
+- A interface utiliza exclusivamente o termo “cadastro” para orientar o município;
 - diferenciação explícita entre Indicação da União e inscrição voluntária no Cadastro;
 - orientação de cadastro para registros que não foram importados da plataforma anterior;
 - janela de atendimento com e-mail e telefone clicáveis;
