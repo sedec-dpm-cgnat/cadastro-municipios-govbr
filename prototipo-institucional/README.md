@@ -15,6 +15,9 @@ sistema de produção.
 - Página institucional: https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/cadastro-nacional-de-municipios
 - Atendimento DPM: dpm@mdr.gov.br · +55 (61) 2134-4416
 
+O Departamento de Prevenção e Mitigação (DPM) é a unidade técnica da SEDEC
+responsável pelo Cadastro Nacional de Municípios.
+
 ## Atualizações desta versão
 
 - A interface utiliza exclusivamente o termo “cadastro” para orientar o município;
