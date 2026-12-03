@@ -4,21 +4,21 @@ Página inicial ilustrativa para o Cadastro Nacional de Municípios.
 
 Este material é uma especificação visual e editorial da tela de entrada. Ele
 explica o cadastro, diferencia indicação técnica de situação administrativa,
-orienta o fluxo de cadastro/recadastro e encaminha o usuário à consulta pública
+orienta o fluxo de cadastro e encaminha o usuário à consulta pública
 oficial. Não coleta credenciais, não reproduz o login gov.br e não substitui o
 sistema de produção.
 
 ## Destinos oficiais usados no protótipo
 
 - Consulta pública: https://cadastro-municipios.mdr.gov.br/consulta-publica
-- Portal de Serviços para cadastro/recadastro: https://servicos.mdr.gov.br
+- Portal de Serviços para cadastro: https://servicos.mdr.gov.br
 - Página institucional: https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/cadastro-nacional-de-municipios
 - Atendimento DPM: dpm@mdr.gov.br · +55 (61) 2134-4416
 
 ## Atualizações desta versão
 
 - diferenciação explícita entre Indicação da União e inscrição voluntária no Cadastro;
-- orientação de recadastro para registros que não foram importados da plataforma anterior;
+- orientação de cadastro para registros que não foram importados da plataforma anterior;
 - janela de atendimento com e-mail e telefone clicáveis;
 - fluxo principal direcionado ao Portal de Serviços do MIDR;
 - consulta pública mantida como destino de transparência.
