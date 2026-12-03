@@ -215,7 +215,7 @@ h1 { max-width: 720px; margin-bottom: 23px; font-size: clamp(42px, 6vw, 74px); l
   .site-header { position: static; box-shadow: none; }
   .support-dialog, .support-trigger { display: none; }
   .header-inner { min-height: 58px; }
-  .top-nav, .hero-actions, .microcopy, .center-action, .support-contact .button { display: none; }
+  .top-nav, .microcopy, .center-action, .support-contact .button { display: none; }
   .hero { background: var(--navy-deep); }
   .hero-grid { min-height: 0; grid-template-columns: 1.1fr .9fr; gap: 28px; padding-top: 34px; padding-bottom: 34px; }
   h1 { font-size: 35pt; }
