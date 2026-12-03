@@ -27,6 +27,8 @@ responsável pelo Cadastro Nacional de Municípios.
 - matriz completa “Apoio da União” com as dez responsabilidades/necessidades da referência, fundamentos legais e links para SGB/CPRM, GeoSGB, RIGeo, S2ID, capacitações, PMRR, CEMADEN e Cadastro Nacional;
 - seção institucional sobre a metodologia em desenvolvimento para um índice que amplie a transparência dos critérios de indicação e a flexibilidade para priorização de ações;
 - orientação de cadastro para registros que não foram importados da plataforma anterior;
+- fluxo dividido entre cadastro/solicitação de inscrição e preenchimento posterior dos documentos e obrigações;
+- aviso destacado de que os cinco conjuntos documentais da segunda etapa não precisam ser enviados integralmente no momento inicial, sem perder a exigência da comprovação de suscetibilidade necessária à conclusão do cadastramento;
 - janela de atendimento com e-mail e telefone clicáveis;
 - fluxo principal direcionado ao Portal de Serviços do MIDR;
 - consulta pública mantida como destino de transparência.
