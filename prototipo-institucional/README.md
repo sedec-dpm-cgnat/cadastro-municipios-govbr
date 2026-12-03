@@ -30,6 +30,7 @@ responsável pelo Cadastro Nacional de Municípios.
 - fluxo dividido entre cadastro/solicitação de inscrição e preenchimento posterior dos documentos e obrigações; concluída a primeira etapa, o município já está cadastrado;
 - aviso destacado de que os cinco conjuntos documentais da segunda etapa não precisam ser enviados integralmente no momento inicial e podem ser produzidos, organizados e enviados posteriormente, à medida que forem desenvolvidos pelo município, sem perder a exigência da comprovação de suscetibilidade necessária à conclusão do cadastramento;
 - janela de atendimento com e-mail e telefone clicáveis;
+- endereço institucional do DPM com CEP na área de atendimento;
 - fluxo principal direcionado ao Portal de Serviços do MIDR;
 - consulta pública mantida como destino de transparência.
 
