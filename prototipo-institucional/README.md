@@ -23,6 +23,7 @@ responsável pelo Cadastro Nacional de Municípios.
 - A interface utiliza exclusivamente o termo “cadastro” para orientar o município;
 - seção de leitura reorganizada em dois blocos: Indicação da União, com a lista e as referências da Casa Civil, e Cadastro Nacional, com as situações “Cadastrado” e “Em preenchimento”;
 - diferenciação explícita entre Indicação da União e inscrição voluntária no Cadastro;
+- matriz “Apoio da União” com responsabilidades municipais, referências legais e exemplos de dados, ferramentas, capacitações e instrumentos de apoio;
 - seção institucional sobre a metodologia em desenvolvimento para um índice que amplie a transparência dos critérios de indicação e a flexibilidade para priorização de ações;
 - orientação de cadastro para registros que não foram importados da plataforma anterior;
 - janela de atendimento com e-mail e telefone clicáveis;

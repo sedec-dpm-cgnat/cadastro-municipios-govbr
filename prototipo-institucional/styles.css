@@ -143,6 +143,18 @@ h1 { max-width: 720px; margin-bottom: 23px; font-size: clamp(42px, 6vw, 74px); l
 .responsibility-grid article { min-height: 210px; padding: 27px; background: rgba(255,255,255,.07); }.responsibility-grid article:hover { background: rgba(255,255,255,.11); }
 .responsibility-icon { display: grid; width: 40px; height: 40px; place-items: center; margin-bottom: 17px; color: var(--gold); background: rgba(242,165,26,.15); border: 1px solid rgba(242,165,26,.4); border-radius: 10px; font-size: 20px; }
 .responsibility-grid h3 { margin-bottom: 7px; font-size: 20px; }.responsibility-grid p { max-width: 280px; margin: 0; color: #c3d0e4; font-size: 14px; }
+.union-support-section { background: #fff; }
+.union-support-section .section-heading h2 { max-width: 690px; }
+.union-table-wrap { overflow-x: auto; border: 1px solid #d4dfec; border-radius: var(--radius); box-shadow: var(--shadow); }
+.union-support-table { width: 100%; min-width: 900px; border-collapse: collapse; color: var(--navy); font-size: 14px; line-height: 1.45; }
+.union-support-table caption { padding: 18px 22px; color: var(--muted); background: #f3f7fb; font-size: 13px; text-align: left; }
+.union-support-table thead th { padding: 15px 18px; color: #fff; background: #1c4d7b; font-size: 12px; letter-spacing: .04em; text-align: left; }
+.union-support-table tbody th, .union-support-table tbody td { padding: 16px 18px; vertical-align: top; border-top: 1px solid #d4dfec; }
+.union-support-table tbody th { width: 23%; color: var(--navy); background: #f8fbfe; font-weight: 800; text-align: left; }
+.union-support-table tbody td:nth-child(2) { width: 19%; color: var(--muted); font-size: 13px; }
+.union-support-table tbody tr:nth-child(even) td { background: #eef3fa; }.union-support-table tbody tr:nth-child(even) th { background: #e4edf8; }
+.union-support-table a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
+.union-support-note { margin: 20px 0 0; padding-left: 16px; color: var(--muted); border-left: 3px solid var(--gold); font-size: 13px; line-height: 1.5; }
 .methodology-section { background: #f9fbfd; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .methodology-section .section-heading h2 { max-width: 680px; }
 .methodology-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -190,6 +202,12 @@ h1 { max-width: 720px; margin-bottom: 23px; font-size: clamp(42px, 6vw, 74px); l
   .step h3 { font-size: 11pt; }
   .step p { font-size: 9pt; }
   .section-dark { break-before: page; }
+  .union-support-section { break-before: page; }
+  .union-table-wrap { box-shadow: none; break-inside: avoid; }
+  .union-support-table { min-width: 0; font-size: 8.5pt; }
+  .union-support-table caption { padding: 10px 12px; font-size: 8.5pt; }
+  .union-support-table thead th, .union-support-table tbody th, .union-support-table tbody td { padding: 9px 10px; }
+  .union-support-table tbody td:nth-child(2) { font-size: 8pt; }
   .methodology-section { break-before: page; }
   .comparison-card { break-inside: avoid; }
   .site-footer { break-inside: avoid; }
