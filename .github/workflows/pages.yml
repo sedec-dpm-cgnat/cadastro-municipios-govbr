@@ -29,6 +29,9 @@ jobs:
           mkdir -p dist/data
           cp index.html styles.css app.js dist/
           cp data/indicados-2095.js dist/data/
+          mkdir -p dist/prototipo-institucional/brand
+          cp prototipo-institucional/index.html prototipo-institucional/styles.css dist/prototipo-institucional/
+          cp prototipo-institucional/brand/logo-sedec.png prototipo-institucional/brand/banner-sedec.jpg dist/prototipo-institucional/brand/
 
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
